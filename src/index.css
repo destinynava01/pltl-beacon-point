@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+  The look: a rocky point at night. Deep navy sky and sea, slate panels, amber lamplight for titles, main buttons and
+  points. The token names match the other PLTL games so shared pieces keep working.
+*/
+@theme {
+  --color-board: #0b1226;      /* night */
+  --color-card: #131d38;
+  --color-panel: #1b2747;      /* inputs, rows inside panels */
+  --color-hover: #24335a;
+  --color-line: #33456f;
+  --color-ink: #eef2ff;
+  --color-muted: #a5b4d4;
+  --color-accent: #fbbf24;     /* lamplight: main buttons, titles */
+  --color-accent-soft: #3a2f12;
+  --color-on-accent: #1a1204;
+  --color-spike: #fde68a;      /* points */
+  --color-fire: #f87171;
+  --color-info: #7dd3fc;
+  --color-ok: #6ee7b7;
+  --color-ok-soft: #0f3a30;
+  --color-bad: #fca5a5;
+  --color-bad-soft: #3f1d24;
+  --color-warn: #fde047;
+  --color-warn-soft: #3a3410;
+  --font-display: "Josefin Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-board);
+  color: var(--color-ink);
+}
+
+/* The night sky over the water: a glow of lamplight and a few stars */
+.lab-bg {
+  background-color: var(--color-board);
+  background-image:
+    radial-gradient(ellipse at 15% -10%, rgb(251 191 36 / 0.16), transparent 50%),
+    radial-gradient(1px 1px at 20% 30%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 70% 12%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1px 1px at 85% 55%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(#070b1f, #0b1226 50%, #0a1a30);
+  background-attachment: fixed;
+}
+
+/* A slate panel; "pinned" ones carry a small amber lamp */
+.paper {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 14px 34px rgb(0 0 0 / 0.5);
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #f59e0b 60%, #b45309);
+  box-shadow: 0 0 14px 4px rgb(251 191 36 / 0.45);
+}
+
+/* The "HARBOR FULL" stamp: an amber signal plate */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a1204;
+  background: #fbbf24;
+  border-radius: 6px;
+  padding: 0.05em 0.6em;
+  transform: rotate(-3deg);
+  box-shadow: 0 0 18px rgb(251 191 36 / 0.4);
+}
+@keyframes stamp-in {
+  0% { transform: rotate(-3deg) scale(1.8); opacity: 0; }
+  60% { transform: rotate(-3deg) scale(0.94); opacity: 1; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
+}
+.stamp-in { animation: stamp-in 0.4s ease-out both; }
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1204;
+  background: #fbbf24;
+  border-radius: 4px;
+  padding: 0.1em 0.6em;
+}
+
+/* Title lettering */
+.gilded {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Math stays readable on the dark background */
+.katex { color: inherit; }
+
+/* A wrong try: the panel shakes */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+.shake { animation: shake 0.35s ease-in-out; }
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .shake, .pop { animation: none; }
+}
+
+/* Bigger screens (projectors, big monitors): everything a little larger so it reads from the back of the room. */
+@media (min-width: 1600px) { html { font-size: 106.25%; } }
+@media (min-width: 1900px) { html { font-size: 112.5%; } }
